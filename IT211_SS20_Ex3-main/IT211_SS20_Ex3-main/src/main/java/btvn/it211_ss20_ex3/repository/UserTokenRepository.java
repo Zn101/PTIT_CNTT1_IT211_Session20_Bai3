@@ -1,0 +1,17 @@
+package btvn.it211_ss20_ex3.repository;
+
+import btvn.it211_ss20_ex3.entity.AppUser;
+import btvn.it211_ss20_ex3.entity.UserToken;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface UserTokenRepository extends JpaRepository<UserToken, Long> {
+
+    Optional<UserToken> findByRefreshTokenAndIsRevokedFalseAndIsExpiredFalse(String refreshToken);
+
+    Optional<UserToken> findByAccessTokenAndIsRevokedFalseAndIsExpiredFalse(String accessToken);
+
+    List<UserToken> findAllByUserAndIsRevokedFalseAndIsExpiredFalse(AppUser user);
+}
